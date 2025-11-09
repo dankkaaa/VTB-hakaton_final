@@ -158,6 +158,7 @@ Backend находится в `/backend_banking` - это Maven проект, п
 - Hakaton frontend: `frontend_hakaton/index.html`
 - Banking backend: `backend_banking/pom.xml`
 
----
-
-Вопросы? Проверь логи через `docker compose logs -f`
+PTUenjoyers team, 2025.
+Даниил Бычков
+Андрей Денисов
+Ярослав Поляков
