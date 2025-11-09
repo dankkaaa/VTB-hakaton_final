@@ -1,0 +1,570 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.a {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Tovar', sans-serif;
+}
+
+@font-face {
+  font-family: 'Tovar';
+  src: 
+    url('../font/Tovar.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Фиксированная шапка */
+.site-header {
+    position: fixed;
+    font-family: "Anonymous Pro", monospace;
+    top: 0;
+    width: 100%;
+    background-color: rgba(0,0,0,0.8);
+    border-bottom-left-radius: 25%;
+    border-bottom-right-radius: 25%;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+.site-header a:hover {
+    color: #0A74EE;
+    transition: 0.4s ;
+}
+
+.site-header nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 260px;
+    list-style: none;
+}
+
+.site-header nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Секция fullpage */
+.section {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0 20px;
+}
+
+/* Первый блок */
+.first-block {
+    background-color: #000;
+    color: #fff;
+}
+
+.first-block-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Заголовки */
+.first-block-content {
+    text-align: center;
+    margin-top: 100px; /* пространство под фиксированную шапку */
+}
+
+.first-block-content h1 {
+    font-size: 80px;
+    color: black;
+    text-shadow: 
+        1px 0 #0A74EE,
+       -1px 0 #0A74EE,
+        0 1px #0A74EE,
+        0 -1px #0A74EE;
+    margin: 10px 0;
+}
+
+
+/* Оранжевая линия */
+.orange-line {
+    height: 2px;
+    background-color: #0A74EE;
+    width: 100%;
+}
+
+/* Нижний блок */
+.first-block-footer {
+    text-align: center;
+}
+
+.first-block-footer p {
+    font-size: 14px;
+    margin-bottom: -30px;
+}
+
+.first-block-footer .logo {
+    font-size: 240px;
+    font-weight: 900;
+    color: black;
+    text-shadow: 
+        3px 0 #0A74EE,
+       -3px 0 #0A74EE,
+        0 3px #0A74EE,
+        0 -3px #0A74EE;
+}
+
+.first-block-footer .logo span {
+    color: #000;
+}
+
+/* Остальные блоки */
+.second-block { background-color: #1a1a1a; color: #0A74EE; }
+.third-block { background-color: #333; color: #fff; }
+.fourth-block { background-color: #222; color: #0A74EE; }
+
+.second-block h2, .third-block h2, .fourth-block h2 {
+    font-size: 80px;
+    margin-top: 40px;
+    text-shadow: 
+        2px 0 #0A74EE,
+       -2px 0 #0A74EE,
+        0 2px #0A74EE,
+        0 -2px #0A74EE;
+}
+
+.second-block p, .third-block p, .fourth-block p {
+    font-size: 20px;
+    max-width: 600px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .site-header nav ul { gap: 20px; }
+    .first-block-content h1 { font-size: 40px; }
+    .first-block-footer .logo { font-size: 50px; }
+    .second-block h2, .third-block h2, .fourth-block h2 { font-size: 32px; }
+    .second-block p, .third-block p, .fourth-block p { font-size: 16px; }
+}
+
+
+.about {
+  padding: 100px 0;
+  background-color: #000;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about-title {
+  text-align: center;
+  font-size: 96px;
+  color: black;
+  text-transform: uppercase;
+  margin-bottom: 80px;
+  letter-spacing: 4px;
+}
+
+.about-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.about-image {
+  width: 320px;
+  height: auto;
+}
+
+.about-text {
+  max-width: 480px;
+  margin-top: 50px;
+  line-height: 1.6;
+  font-size: 16px;
+  color: #fff;
+  font-family: "Anonymous Pro", monospace;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+/* Общий контейнер */
+.block {
+  background-color: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.third-block {
+  background-color: black;
+  text-align: center;
+}
+
+.third-block h2,
+.third-block p {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 50px;
+}
+
+/* Заголовки */
+.header {
+  gap: 60px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+.header h1 {
+  color: #00aaff;
+  font-size: 48px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Текст */
+.content {
+  text-align: center;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0 auto;
+
+}
+
+/* Растение */
+.plant {
+  position: absolute;
+  bottom: -10px;          
+  left: 43%;
+}
+
+.plant img {
+  width: 230px;
+  height: auto;
+}
+
+
+.education-credit {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* ========== 5 БЛОК: Кредит на обучение ========== */
+.education-credit-5 {
+  position: relative;
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding-bottom: 120px;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+
+.edu5-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-auto-rows: minmax(40px, auto);
+  align-items: center;
+}
+
+.edu5-title {
+  grid-column: 1 / -1;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 80px 0 60px;
+  text-shadow:
+    2px 0 #3FA681,
+   -2px 0 #3FA681,
+    0 2px #3FA681,
+    0 -2px #3FA681 !important;
+}
+
+.edu5-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-gap: 20px;
+  align-items: center;
+}
+
+.edu5-text {
+  line-height: 1.6;
+  font-size: 16px;
+  font-family: "Anonymous Pro", monospace;
+  text-align: justify;
+}
+
+.edu5-wave {
+  height: 12%;
+  width: 100%;
+    position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.edu5-left {
+  grid-column: 1 / 4;
+}
+
+.edu5-image {
+  grid-column: 4 / 8;
+  display: flex;
+  justify-content: center;
+}
+
+.edu5-image img {
+  max-width: 80%;
+  height: auto;
+}
+
+.edu5-right {
+  grid-column: 8 / 11;
+}
+
+
+.edu5-btn-wrapper {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.edu5-btn {
+  display: inline-block;
+  background: #000;
+  color: #F3EAE2;
+  font-weight: 700;
+  font-size: 45px;
+  text-transform: lowercase;
+  padding: 12px 40px;
+  border: 2px solid #3FA681;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 0 10px #266850;
+  transition: all 0.4s ease;
+  letter-spacing: 4px;
+}
+
+.edu5-btn:hover {
+  background: #3FA681;
+  color: #000;
+  box-shadow: 0 0 20px #266850;
+}
+
+/* 📱 адаптив */
+@media (max-width: 900px) {
+  .edu5-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .edu5-left, .edu5-right, .edu5-image {
+    grid-column: 1 / -1;
+  }
+
+  .edu5-text {
+    text-align: center;
+  }
+
+  .edu5-image img {
+    max-width: 60%;
+  }
+
+  .edu5-title {
+    font-size: 2.2rem;
+  }
+
+  .edu5-btn {
+    font-size: 18px;
+  }
+}
+
+.credit-exact-block {
+  position: relative;
+  background: #032E1F;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px 140px 20px;
+}
+
+.credit-exact-inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.credit-exact-title {
+  font-family: 'Tovar', 'Arial Black', Arial, sans-serif;
+  font-size: 86px;
+  font-weight: 900;
+  text-transform: lowercase;
+  letter-spacing: 2px;
+  width: 1378px;
+  max-width: 95vw;
+  color: #032E1F;
+  -webkit-text-stroke: 3px #3FA681;
+  text-stroke: 3px #3FA681;
+  margin: 0 auto 48px auto;
+  line-height: 1.1;
+}
+
+.credit-exact-text {
+  width: 680px;
+  max-width: 45vw;
+  margin: 0 auto 56px auto;
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 22px;
+  color: #fff;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.credit-exact-text p {
+  margin-bottom: 10px;
+}
+
+.credit-exact-btn {
+    display: inline-block;
+    font-family: 'Tovar', 'Arial Black', Arial, sans-serif;
+  background: #000;
+  color: #F3EAE2;
+  font-weight: 700;
+  font-size: 45px;
+  text-transform: lowercase;
+  padding: 12px 40px;
+  border: 2px solid #3FA681;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 0 10px #266850;
+  transition: all 0.4s ease;
+  letter-spacing: 4px;
+}
+
+.credit-exact-btn:hover {
+  background: #3FA681;
+  color: #000;
+}
+
+.credit-exact-person {
+  position: absolute;
+  right: 8vw;
+  bottom: 100px;
+  width: 280px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.credit-exact-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+}
+
+@media (max-width: 1400px) {
+  .credit-exact-title { width: 100%; font-size: 60px; }
+  .credit-exact-text { width: 100%; }
+  .credit-exact-btn { width: 100%; font-size: 32px; }
+}
+
+@media (max-width: 600px) {
+  .credit-exact-person { display: none; }
+}
+
+.edu6-title {
+  grid-column: 1 / -1;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #032E1F;
+  text-transform: uppercase;
+  margin: 80px 0 60px;
+  text-shadow:
+    2px 0 #3FA681,
+   -2px 0 #3FA681,
+    0 2px #3FA681,
+    0 -2px #3FA681 !important;
+}
+
+/* ===== СТИЛИ ДЛЯ НАВИГАЦИИ В ШАПКЕ ===== */
+
+/* Стили для навигационных ссылок */
+.nav-link {
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+/* Анимированное подчеркивание при hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #0A74EE;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Стиль активной ссылки */
+.nav-link.active {
+    color: #0A74EE;
+}
+
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Плавные переходы между секциями */
+.section {
+    transition: opacity 0.5s ease;
+}
+
+html.fp-enabled {
+    scroll-behavior: smooth;
+}

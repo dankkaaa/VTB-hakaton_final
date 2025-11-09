@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: banking-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - hakaton-network
+
+  # основной banking backend (с Spring Boot)
+  banking-backend:
+    build:
+      context: ./backend_banking  # <= путь к исходникам backend
+      dockerfile: Dockerfile
+    container_name: banking-backend
+    depends_on:
+      - db
+    environment:
+      - V_BANK_BASE_URL=${V_BANK_BASE_URL}
+      - A_BANK_BASE_URL=${A_BANK_BASE_URL}
+      - S_BANK_BASE_URL=${S_BANK_BASE_URL}
+      - SANDBOX_CLIENT_ID=${SANDBOX_CLIENT_ID}
+      - SANDBOX_CLIENT_SECRET=${SANDBOX_CLIENT_SECRET}
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-sandbox}
+      - SERVER_PORT=8080
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    ports:
+      - "8080:8080"
+    networks:
+      - hakaton-network
+
+  frontend:
+    image: nginx:alpine
+    container_name: hakaton-banking-frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend_hakaton:/usr/share/nginx/html/hakaton:ro
+    networks:
+      - hakaton-network
+    depends_on:
+      - banking-backend
+
+networks:
+  hakaton-network:
+    driver: bridge
